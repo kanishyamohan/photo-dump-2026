@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>2026 Photo Dump Template</title>
+<meta name="description" content="Make your 2026 photo dump: a scrapbook cover and one calendar slide for every month. Add your photos, stickers and beads, then download 13 slides ready for Instagram.">
+<meta property="og:title" content="2026 Photo Dump Template">
+<meta property="og:description" content="A scrapbook cover and one slide for every month. Add your photos and download.">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-display-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader" class="screen on" role="button" aria-label="Skip loading" tabindex="0">
+  <div class="loader-c">
+    <img class="loader-beads" src="assets/beads2026.webp" alt="">
+    <div class="loader-word">photo dump</div>
+    <div class="loader-sub">from my camera roll</div>
+    <div class="bar"><i id="loadBar"></i></div>
+    <div id="loadPct">0%</div>
+    <div class="tap">tap to skip</div>
+  </div>
+</div>
+<div id="landing" class="screen">
+  <header class="land-top">
+    <div class="wordmark">2026 <em>photo dump</em></div>
+    <nav class="land-nav" aria-label="Menu">
+      <button data-menu="home" class="on">Home</button>
+      <button data-menu="template">Template</button>
+      <button data-menu="how">How it works</button>
+      <button data-menu="about">About</button>
+    </nav>
+  </header>
+  <main class="land-main"><div class="land-art" id="landArt" aria-label="2026 photo dump cover artwork"></div></main>
+  <footer class="land-foot">
+    <span class="credit">@kanishyamo</span>
+    <button class="btn-start" id="getStartedBtn">Get Started</button>
+    <span class="credit right">free template</span>
+  </footer>
+  <div class="info-bg" id="infoBg">
+    <div class="info-card" role="dialog" aria-modal="true" aria-label="Information">
+      <button class="info-x" id="infoClose" aria-label="Close">✕</button>
+      <div id="infoBody"></div>
+    </div>
+  </div>
+</div>
+<div id="editor" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" id="backBtn" aria-label="Back to opening page">←</button>
+    <div class="name">2026 photo dump<small>template · 1080 × 1350</small></div>
+    <button class="icon-btn" id="undoBtn" aria-label="Undo">↩</button>
+    <button class="icon-btn" id="redoBtn" aria-label="Redo">↪</button>
+    <span class="save-status" id="saveStatus">● ready</span>
+    <div class="spacer"></div>
+    <div class="dl-wrap">
+      <button class="btn-dl" id="dlBtn">Download ▾</button>
+      <div class="dl-menu" id="dlMenu" role="menu">
+        <button data-dl="zip"><span><b>ZIP of 13 PNGs</b><small>01-cover.png … 13-december.png</small></span></button>
+        <button data-dl="pdf"><span><b>PDF, all 13 slides</b><small>one page per slide, 4:5</small></span></button>
+        <button data-dl="pngs"><span><b>13 PNGs</b><small>downloaded one after another</small></span></button>
+        <button data-dl="current"><span><b>Current slide PNG</b><small>just this one, 1080 × 1350</small></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="work">
+    <aside class="panel left" id="leftPanel"></aside>
+    <main class="canvas-zone" id="canvasZone"><button class="slide-nav prev" id="prevSlide" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="stage-shadow"><div id="stage"></div></div><button class="slide-nav next" id="nextSlide" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></main>
+    <aside class="panel right" id="rightPanel"></aside>
+  </div>
+  <nav class="mobile-tabs" id="mobileTabs">
+    <button data-tab="media">Media</button><button data-tab="stickers">Stickers</button><button data-tab="text">Text</button><button data-tab="edit">Edit</button>
+  </nav>
+  <div class="thumbs" id="thumbs"></div>
+</div>
+<div id="toast" role="status"></div>
+<div class="save-sheet" id="saveSheet" role="dialog" aria-modal="true" aria-label="Save your slides">
+  <div class="save-head"><div><h2 id="saveTitle">Your slides are ready</h2><p id="saveHint"></p></div><button class="icon-btn" id="saveClose" aria-label="Close">✕</button></div>
+  <div class="save-grid" id="saveGrid"></div>
+</div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
+<input type="file" id="fileInput" accept="image/*" hidden>
+<script src="app.js"></script>
+</body>
+</html>
